@@ -1,4 +1,4 @@
-import type { DescriptionListProps, ItemListProps } from "../ui-contract";
+import type { DescriptionListProps, ItemListProps } from "../../src/login/ui-contract";
 import { cx } from "./classes";
 
 /** Basecoat's table, with the terms as the headers of the rows. Long values wrap. */

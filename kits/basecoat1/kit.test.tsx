@@ -7,8 +7,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 import { readThemeSettings } from "../../src/login/settings";
-import { LocaleMenu, ThemeRoot } from "../../src/login/ui";
-import { primaryTokens } from "../../src/login/ui/color";
+import { LocaleMenu, ThemeRoot } from "./index";
+import { primaryTokens } from "./color";
 
 const lightText = "oklch(0.985 0 0)";
 const darkText = "oklch(0.205 0 0)";

@@ -46,5 +46,5 @@ See [docs/development.md](../../docs/development.md). Contracts: [page-porting.m
 - `@keycloakify/login-ui` may replace the page API of Keycloakify 11. The pages are then ported once more; the
   kit and the tests stay.
 - Basecoat is young: version 1.0 renamed its variants to `data-variant` and `data-size`. A change of that kind is
-  made in `src/login/ui/` only.
+  made in `kits/` only.
 - The stylesheet holds all of Basecoat, used or not: about 36 kB (gzip).

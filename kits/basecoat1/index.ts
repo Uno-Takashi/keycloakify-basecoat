@@ -1,9 +1,9 @@
 /**
- * The Basecoat implementation of the UI contract (`../ui-contract.ts`): Basecoat's classes on
+ * The Basecoat implementation of the UI contract (`src/login/ui-contract.ts`): Basecoat's classes on
  * plain elements, with Tailwind CSS utilities where Basecoat has no component.
  * This folder is the only place that knows Basecoat, Tailwind CSS and Lucide.
  */
-import type { UiKit } from "../ui-contract";
+import type { UiKit } from "../../src/login/ui-contract";
 import { Button, ChoiceButton, IconButton, LinkButton } from "./buttons";
 import { Alert, Spinner } from "./feedback";
 import { Checkbox, Field, PasswordInput, Radio, Select, Textarea, TextInput } from "./fields";

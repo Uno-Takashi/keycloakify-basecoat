@@ -1,4 +1,4 @@
-import type { PageShellProps } from "../ui-contract";
+import type { PageShellProps } from "../../src/login/ui-contract";
 
 /**
  * The page around the card. Basecoat has no component for it; the layout is written with
