@@ -3,9 +3,9 @@
 ## Structure
 
 ```text
+kits/basecoat1/         the contract implemented with Basecoat 1 — the only place that knows it
 src/login/
   ui-contract.ts        what a page may ask of the component library (types only)
-  ui/                   the contract implemented with Basecoat — the only place that knows it
   pages/                the 38 pages; *.stories.tsx are copies of Keycloakify's stories
   components/           parts shared by pages (identity providers, passkey button)
   Template.tsx          the frame of every page: brand, language menu, card, message
@@ -15,12 +15,15 @@ src/login/
   KcPage.tsx            chooses the page
 ```
 
-Everything outside `ui/` is the same, byte for byte, in the sister themes for other component libraries. A change
+The pages import the kit as `#ui`. A kit is one major version of the library and gives its own jars;
+[versioning.md](versioning.md) says how versions are numbered and how a kit is added.
+
+Everything outside `kits/` is the same, byte for byte, in the sister themes for other component libraries. A change
 there belongs in all of them; compare with `git hash-object`.
 
 ### The Basecoat kit
 
-`src/login/ui/theme.css` is the entry of Tailwind CSS. It imports Tailwind and Basecoat and names `src/login/ui/`
+`kits/basecoat1/theme.css` is the entry of Tailwind CSS. It imports Tailwind and Basecoat and names `kits/`
 as the only folder that is searched for utility classes: a utility written in a page is not compiled. Basecoat's
 scripts are not loaded; `LocaleMenu.tsx` does what its dropdown script does. What only this kit does (the theme
 variables, the keys of the menu) is tested in `tests/unit/kit.test.tsx`.
@@ -81,6 +84,8 @@ A new page of Keycloakify is a compile error in `KcPage.tsx` until it has a page
 Small, with its entry under `## Unreleased` in `CHANGELOG.md`, and pictures when the look changes.
 
 ## Releasing
+
+[versioning.md](versioning.md) says which number comes next.
 
 1. In a pull request, set `version` in `package.json` and give the entries under `## Unreleased` in `CHANGELOG.md`
    a heading such as `## [0.2.0] - 2027-01-31`.

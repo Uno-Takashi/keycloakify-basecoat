@@ -1,4 +1,4 @@
-import type { CodeBlockProps, HeadingProps, LinkProps, TextProps } from "../ui-contract";
+import type { CodeBlockProps, HeadingProps, LinkProps, TextProps } from "../../src/login/ui-contract";
 import { cx } from "./classes";
 
 /** Basecoat styles headings inside its components only; these are the sizes of a card's title. */

@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import type { ThemeRootProps } from "../ui-contract";
+import type { ThemeRootProps } from "../../src/login/ui-contract";
 import { primaryTokens } from "./color";
 import "./theme.css";
 

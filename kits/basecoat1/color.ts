@@ -2,7 +2,7 @@
  * Arithmetic on the primary colour an administrator sets: Basecoat takes one colour and the
  * colour of the text on it, and leaves it to the theme to make the pair readable.
  */
-import type { ColorScheme } from "../ui-contract";
+import type { ColorScheme } from "../../src/login/ui-contract";
 
 type Rgb = readonly [red: number, green: number, blue: number];
 

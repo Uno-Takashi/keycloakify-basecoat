@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert } from "lucide-react";
-import type { AlertProps, SpinnerProps } from "../ui-contract";
+import type { AlertProps, SpinnerProps } from "../../src/login/ui-contract";
 
 const toneIcons = { success: CircleCheck, info: Info, warning: TriangleAlert, error: CircleAlert } as const;
 

@@ -1,0 +1,13 @@
+{
+    "name": "basecoat1",
+    "private": true,
+    "description": "Basecoat 1",
+    "license": "MIT",
+    "type": "module",
+    "dependencies": {
+        "basecoat-css": "^1.5.2",
+        "lucide-react": "^1.96.0",
+        "react": "catalog:",
+        "tailwindcss": "^4.3.5"
+    }
+}

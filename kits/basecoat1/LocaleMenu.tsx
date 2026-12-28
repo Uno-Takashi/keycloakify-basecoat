@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import type { LocaleMenuProps } from "../ui-contract";
+import type { LocaleMenuProps } from "../../src/login/ui-contract";
 import { Icon } from "./Icon";
 
 function getItems(menu: HTMLElement | null): HTMLElement[] {
