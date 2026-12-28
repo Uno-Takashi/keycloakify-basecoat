@@ -63,18 +63,18 @@ export function totp(secret: string, now = Date.now()): string {
 /** Runs in the page: whether the background of the page (`data-kc-page`) is dark. */
 export function isDark(): boolean {
     const shell = document.querySelector("[data-kc-page]") ?? document.body;
-    // The colour may be written as `rgb(...)` or, by a library on Tailwind CSS, as `oklch(...)`:
-    // a canvas turns either into red, green and blue.
-    const context = document.createElement("canvas").getContext("2d");
+    // The browser reports the colour as the stylesheet wrote it (`rgb()`, `oklch()`, ...):
+    // painted on a canvas, every notation becomes red, green and blue.
+    const canvas = document.createElement("canvas").getContext("2d");
 
-    if (context === null) {
-        throw new Error("The browser has no canvas to read the colour with");
+    if (canvas === null) {
+        throw new Error("The browser has no canvas");
     }
 
-    context.fillStyle = getComputedStyle(shell).backgroundColor;
-    context.fillRect(0, 0, 1, 1);
+    canvas.fillStyle = getComputedStyle(shell).backgroundColor;
+    canvas.fillRect(0, 0, 1, 1);
 
-    const [red = 255, green = 255, blue = 255] = context.getImageData(0, 0, 1, 1).data;
+    const [red = 255, green = 255, blue = 255] = canvas.getImageData(0, 0, 1, 1).data;
 
     return red + green + blue < 3 * 128;
 }
