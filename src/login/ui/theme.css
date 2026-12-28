@@ -1,0 +1,40 @@
+/*
+ * Tailwind CSS and Basecoat, for this folder only: utility classes are written in
+ * `src/login/ui/` and nowhere else, so nothing else is scanned for them.
+ */
+
+/* Declared first: among `!important` rules the first layer wins, see the end of this file. */
+@layer kc-hidden, theme, base, components, utilities;
+
+@import "tailwindcss" source(none);
+@import "basecoat-css";
+
+@source "./";
+
+@layer base {
+    /*
+     * A link in a text: the `Link` of the kit, and the links inside texts that Keycloak sends
+     * as HTML (messages, terms), which cannot be given a class. Tailwind's reset takes colour
+     * and underline away from them.
+     *
+     * The look is the one of the links Basecoat draws inside its fields and alerts:
+     * underlined, so that a link is not told from text by its colour alone. A link has no
+     * border to colour when it has the focus, so its ring is drawn in the full ring colour.
+     *
+     * Link buttons have a class and the entries of a menu a role; Basecoat draws those.
+     */
+    a:where(:not([class], [role])) {
+        @apply text-primary rounded-sm underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-ring;
+    }
+}
+
+/*
+ * Tailwind's reset hides `[hidden]` with `!important`. Keycloak's scripts show a hidden form
+ * with `element.style.display = "block"`, which only works against the browser's own, weaker
+ * rule. This gives such an element its inline style back.
+ */
+@layer kc-hidden {
+    [hidden][style*="display: block"] {
+        display: block !important;
+    }
+}
